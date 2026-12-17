@@ -1,0 +1,190 @@
+
+/* Layout and Mobile Responsive CSS */
+
+:root {
+    color-scheme: light;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+}
+
+.toolbar {
+    text-align: center;
+    padding: 12px;
+}
+
+.toolbar button {
+    font: inherit;
+    padding: 8px 18px;
+    border: 1px solid #22a73a;
+    background: #22a73a;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.toolbar button:hover {
+    background: #1c8a30;
+}
+
+.page {
+    background: #fff;
+    margin: 0 auto 20px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    zoom: 1.5;
+}
+
+.logo {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.logo img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.block {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+}
+
+.box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex: none;
+}
+
+.footer-left-row {
+    display: grid;
+    grid-template-columns: 106px 6px 1fr;
+    align-items: baseline;
+}
+
+/* AUTOMATIC RESPONSIVE SCALING */
+
+@media screen {
+    .page {
+        zoom: min(1.5, calc(100vw / 794px));
+    }
+}
+
+/* MOBILE AND TABLET */
+
+@media screen and (max-width: 768px) {
+    .toolbar {
+        padding: 8px;
+    }
+
+    .toolbar button {
+        font-size: 14px;
+    }
+
+    .page {
+        margin: 0 auto 10px;
+    }
+}
+
+/* PRINT SETTINGS */
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .no-print {
+        display: none;
+    }
+
+    .page {
+        margin: 0;
+        zoom: 1;
+    }
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+}
+
+/* Mobile Footer Right Alignment */
+
+@media screen and (max-width: 768px) {
+    .footer-right {
+        top: 850px !important;
+    }
+}
+/* MOBILE FULL SCREEN VIEW */
+
+@media screen and (max-width: 768px) {
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    .page {
+        margin-bottom: 0 !important;
+        outline: none !important;
+    }
+}
+@media screen and (max-width: 768px) {
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+    }
+
+    .page {
+        margin: 0 auto !important;
+        min-height: 0 !important;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden;
+    }
+
+    .page {
+        margin: 0 auto !important;
+        transform-origin: top center;
+    }
+}
+
+@media print {
+    .page {
+        transform: none !important;
+    }
+}
+/* MOBILE FIXED RATIO 250:313 */
+
+@media screen and (max-width: 768px) {
+    .page {
+        width: 100% !important;
+        aspect-ratio: 250 / 313;
+        height: auto !important;
+        margin: 0 auto !important;
+        transform: none !important;
+        box-sizing: border-box;
+    }
+}

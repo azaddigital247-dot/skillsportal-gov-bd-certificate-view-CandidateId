@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate Generator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="err" style="display:none;margin:16px auto;max-width:794px;padding:12px;border:2px solid #c00;background:#fff0f0;color:#900;font:14px Arial"></div>
+<div class="page" id="page"></div>
+<script>
+/* কোনো এরর বা ফাইল না পাওয়া গেলে পেজের উপরে লাল বক্সে দেখাবে */
+function showErr(msg) {
+  var b = document.getElementById("err");
+  b.style.display = "block";
+  b.innerHTML += msg + "<br>";
+}
+window.addEventListener("error", function (e) {
+  if (e.target && e.target.src) { showErr("ফাইল পাওয়া যায়নি: " + e.target.src); return; }
+  showErr("ERROR: " + e.message + " (" + (e.filename || "").split("/").pop() + ":" + e.lineno + ")");
+}, true);
+</script>
+
+<!-- ক্রম গুরুত্বপূর্ণ: Supabase library → config → render → client → main -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="supabase-config.js"></script>
+<script src="js/config.js"></script>
+<script src="js/render.js"></script>
+<script src="js/supabase-client.js"></script>
+<script>
+/* শুরু: আগে Supabase ডাটা (থাকলে), তারপর certificate আঁকা */
+(async function () {
+  try { await applySupabaseData(); } catch (e) { console.warn(e); }
+  if (typeof renderCertificate !== "function") { showErr("js/render.js ফাইলটা নতুন ভার্সনের নয় বা পাওয়া যায়নি"); return; }
+  if (typeof CONFIG === "undefined") { showErr("js/config.js পাওয়া যায়নি"); return; }
+  renderCertificate();
+})();
+</script>
+</body>
+</html>

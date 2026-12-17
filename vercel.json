@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/certificate-view-candidate-x7k92m4q8-ksdfklokj3784-sdflkshf990dsf",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/certificate-view-candidate-x7k92m4q8-ksdfklokj3784-sdflkshf990dsf",
+      "destination": "/index.html"
+    }
+  ]
+}
